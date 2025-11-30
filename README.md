@@ -1,134 +1,81 @@
-# 🤖 TaskNova — Your AI-Powered Telegram Smart Reminder Bot
+🤖 TaskNova – AI Task Manager Bot
+TaskNova is an AI-powered Telegram reminder bot that helps users turn natural language requests into scheduled tasks and smart reminders. It reads messages like “remind me to submit my project by 8 PM” and automatically plans when to notify the user.
 
-**TaskNova** is a Telegram bot that goes beyond simple reminders — it's your personal productivity agent powered by Google Gemini.
-It doesn't just set a timer. It thinks. It plans. It adapts.
+🧠 Features
+Understands natural language task requests (e.g. “in 10 minutes”, “tomorrow evening”).
 
-Chat with TaskNova on Telegram:
+Extracts task description and deadline using a Gemini API call.
 
-> "Remind me to complete my lab report before 8 PM tonight"
+Creates one or more reminders based on how urgent the task is.
 
-...and TaskNova will:
+Sends reminders to the user through Telegram.
 
-* Figure out what you need to do
-* When you need to do it
-* And intelligently schedule **multiple reminders** so you don't slack off or forget.
+Simple chat-based interface, no extra app required.
 
----
+🛠 Tech Stack
+Python
 
-## 🧠 What It Does
+Flask (for the webhook server)
 
-* Parses natural language using **Gemini 2.0 Flash**
-* Extracts **task**, **deadline**, and plans **smart reminders**
-* Schedules and sends reminders through **Telegram Bot**
-* Sends multiple nudges depending on task urgency (short/long deadlines)
-* Handles vague times like "in 10 minutes" or "tomorrow evening"
-* Super simple chat interface — no apps, no clutter, just Telegram
+Telegram Bot API
 
----
+Google Gemini API
 
-## 🛠 Tech Stack
+APScheduler (for scheduling reminders)
 
-* Python + Flask
-* APScheduler for job scheduling
-* Telegram Bot API
-* Google Gemini Pro API (via Google AI Studio)
-* Hosted on [Render](https://render.com/)
+🚀 Getting Started (Local)
+Clone this repository:
 
----
+bash
+git clone https://github.com/Sindhu815/TaskNova.git
+cd TaskNova
+Install dependencies:
 
-## 🚀 Getting Started
-
-### 1. Clone the Repo
-
-```bash
-git clone https://github.com/varunaditya27/tasknova.git
-cd tasknova
-```
-
-### 2. Install Dependencies
-
-```bash
+bash
 pip install -r requirements.txt
-```
+Create a .env file in the project root:
 
-### 3. Set Environment Variables
-
-Create a `.env` file:
-
-```env
+text
 BOT_TOKEN=your_telegram_bot_token
 GEMINI_API_KEY=your_gemini_api_key
-```
+Run the app:
 
-### 4. Run Locally
-
-```bash
+bash
 python app.py
-```
+The Flask server will start on http://localhost:5000 and will handle Telegram webhook requests.
 
-Your Flask server will run at `http://localhost:5000` and listen for Telegram webhook events.
+🌐 Deployment (Example: Render)
+Push this code to your GitHub repository.
 
----
+Create a new Web Service on Render and connect it to the repo.
 
-## 🌐 Deploying on Render
+Use these commands:
 
-1. Push this repo to GitHub
-2. Create a Web Service on Render
-3. Connect your GitHub repo
-4. Set build/start commands:
-   * Build Command: `pip install -r requirements.txt`
-   * Start Command: `python app.py`
-5. Add environment variables (`BOT_TOKEN`, `GEMINI_API_KEY`) in Render's dashboard
-6. Set your Telegram webhook using:
+Build command: pip install -r requirements.txt
 
-```bash
+Start command: python app.py
+
+Add the environment variables BOT_TOKEN and GEMINI_API_KEY in the Render dashboard.
+
+Set your Telegram webhook to your deployed URL:
+
+bash
 curl -X POST https://api.telegram.org/bot<YOUR_BOT_TOKEN>/setWebhook \
      -d url=https://your-render-url.onrender.com/webhook
-```
+📂 Project Structure
+text
+TaskNova/
+├── app.py          # Flask app and Telegram webhook handling
+├── database.py     # Task storage logic
+├── gemini_utils.py # Gemini API calls and reminder planning
+├── requirements.txt
+├── render.yaml
+└── .env            # Local environment variables (not committed)
+📌 Example Usage
+“Remind me to revise DBMS unit 2 by 10 PM today”
 
----
+“Set a reminder to water plants in 15 minutes”
 
-## 📂 Project Structure
+“Remind me about my lab submission tomorrow evening”
 
-```
-tasknova/
-├── app.py              # Flask app (Telegram webhook handler)
-├── gemini_utils.py     # Handles Gemini API requests & smart planning
-├── requirements.txt    # Python dependencies
-├── render.yaml         # Optional: Render deployment config
-└── .env                # Secrets (never commit this!)
-```
-
----
-
-## ⚡️ Example Interaction
-
-> You (on Telegram): *"Remind me to revise DBMS unit 2 by 10 PM today"*
-
-> Gemini thinks, calculates: "This is urgent. Let's send 3 reminders: 30 min before, 10 min before, and at the deadline."
-
-> Bot:
-
-```
-✅ Task scheduled: Revise DBMS unit 2
-🕒 Reminders will be sent at:
-- 9:30 PM
-- 9:50 PM
-- 10:00 PM
-```
-
-> You: *"Set a reminder to water plants in 10 minutes"*
-
-> Bot: *"✅ Got it! Smart reminder set."*
-
----
-
-## 🙌 Author
-
-Crafted with caffeine, memes, and Gemini by [Varun](https://github.com/varunaditya27)
-
----
-
-## 📜 License
-
-MIT — Use it, fork it, modify it, build something cooler with it. Just give credit where it's due. 😎
+The bot parses the message, plans one or more reminder times, and sends confirmations plus notifications at the right time.
